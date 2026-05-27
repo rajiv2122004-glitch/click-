@@ -1,0 +1,869 @@
+html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PROSHOT – Karnataka's premier camera & lens rental platform. Rent professional DSLR cameras, mirrorless bodies, and prime lenses. Available across Karnataka. Book now in 10 easy steps.">
+  <meta name="keywords" content="camera rental Karnataka, DSLR rental Bangalore, lens rental, professional camera hire, PROSHOT cameras, mirrorless lens rental">
+  <meta property="og:title" content="PROSHOT – Professional Camera & Lens Rentals, Karnataka">
+  <meta property="og:description" content="Access world-class camera gear across Karnataka. Rent DSLR, mirrorless cameras and pro lenses. Book online in minutes.">
+  <meta property="og:type" content="website">
+  <title>PROSHOT | Professional Camera & Lens Rentals – Karnataka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-dark: #8B6914;
+      --jet: #0A0A0A;
+      --charcoal: #141414;
+      --dark-surface: #1A1A1A;
+      --mid-surface: #222222;
+      --muted: #888888;
+      --text-primary: #F5F0E8;
+      --text-secondary: #BFBAB0;
+      --accent-red: #C0392B;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--jet);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .cursor {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s;
+    }
+    .cursor-ring {
+      position: fixed; top: 0; left: 0; z-index: 9998;
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s ease, width 0.2s ease, height 0.2s ease, opacity 0.3s;
+      opacity: 0.6;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 22px;
+      letter-spacing: 0.12em; color: var(--gold); text-decoration: none;
+    }
+    .nav-logo span { color: var(--text-primary); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--text-secondary);
+      text-decoration: none; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--jet) !important;
+      padding: 10px 24px; border-radius: 2px;
+      font-weight: 600 !important; letter-spacing: 0.1em;
+      transition: background 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--jet) !important; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--gold); transition: 0.3s; }
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; padding: 72px 48px 0;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center; max-width: 1400px; margin: 0 auto;
+      width: 100%; padding-top: 60px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px;
+      opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+    }
+    .hero-tag::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 6vw, 96px); font-weight: 300;
+      line-height: 1.0; letter-spacing: -0.01em; margin-bottom: 28px;
+      opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); font-weight: 300; }
+    .hero-subtitle {
+      font-size: 16px; font-weight: 300; color: var(--text-secondary);
+      line-height: 1.8; max-width: 440px; margin-bottom: 44px;
+      opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 20px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--gold); color: var(--jet);
+      padding: 16px 36px; font-family: 'Syne', sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; text-decoration: none; border: none;
+      cursor: pointer; border-radius: 2px; transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: transparent; color: var(--text-primary);
+      padding: 16px 36px; font-family: 'Syne', sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; text-decoration: none;
+      border: 1px solid rgba(201,168,76,0.4); cursor: pointer; border-radius: 2px;
+      transition: border-color 0.3s, color 0.3s, transform 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-visual { position: relative; opacity: 0; animation: fadeIn 1.2s 0.6s forwards; }
+    .hero-camera-frame {
+      position: relative; aspect-ratio: 4/3; border-radius: 4px;
+      overflow: hidden; border: 1px solid rgba(201,168,76,0.2);
+    }
+    .hero-camera-frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: saturate(0.8) contrast(1.1); transition: transform 6s ease;
+    }
+    .hero-camera-frame:hover img { transform: scale(1.04); }
+    .hero-camera-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,10,10,0.3) 0%, transparent 60%);
+    }
+    .hero-badge {
+      position: absolute; bottom: 24px; left: 24px;
+      background: rgba(10,10,10,0.85); backdrop-filter: blur(12px);
+      border: 1px solid rgba(201,168,76,0.3); padding: 14px 20px; border-radius: 3px;
+    }
+    .hero-badge-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--gold); }
+    .hero-badge-text { font-size: 11px; letter-spacing: 0.15em; color: var(--text-secondary); text-transform: uppercase; display: block; margin-top: 2px; }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0; animation: fadeIn 1s 1.4s forwards;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s infinite;
+    }
+    .hero-scroll-text { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+    .stats-bar { background: var(--dark-surface); border-top: 1px solid rgba(201,168,76,0.15); border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .stats-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 48px; }
+    .stat-item { padding: 32px 24px; text-align: center; border-right: 1px solid rgba(201,168,76,0.1); opacity: 0; animation: fadeUp 0.7s forwards; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: var(--gold); display: block; }
+    .stat-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-secondary); margin-top: 4px; display: block; }
+    .section { padding: 120px 48px; max-width: 1400px; margin: 0 auto; }
+    .section-tag { display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .section-tag::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4.5vw, 64px); font-weight: 300; line-height: 1.1; margin-bottom: 20px; }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-sub { font-size: 15px; color: var(--text-secondary); max-width: 560px; line-height: 1.8; margin-bottom: 64px; }
+    .gear-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .gear-card {
+      background: var(--dark-surface); border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 4px; overflow: hidden; position: relative;
+      cursor: pointer; transition: border-color 0.4s, transform 0.4s;
+    }
+    .gear-card:hover { border-color: rgba(201,168,76,0.5); transform: translateY(-6px); }
+    .gear-card-img {
+      width: 100%; aspect-ratio: 16/10; object-fit: cover;
+      filter: saturate(0.7) contrast(1.05); transition: transform 0.6s ease, filter 0.4s; display: block;
+    }
+    .gear-card:hover .gear-card-img { transform: scale(1.05); filter: saturate(1) contrast(1.1); }
+    .gear-card-body { padding: 28px 28px 24px; }
+    .gear-card-cat { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; display: block; }
+    .gear-card-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--text-primary); }
+    .gear-card-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
+    .gear-card-features { display: flex; flex-wrap: wrap; gap: 8px; }
+    .feature-pill { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25); color: var(--gold); font-size: 11px; letter-spacing: 0.08em; padding: 5px 12px; border-radius: 2px; }
+    .gear-card-price { position: absolute; top: 20px; right: 20px; background: rgba(10,10,10,0.85); backdrop-filter: blur(8px); border: 1px solid rgba(201,168,76,0.3); padding: 8px 14px; border-radius: 2px; }
+    .gear-price-num { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--gold); }
+    .gear-price-unit { font-size: 10px; color: var(--text-secondary); display: block; margin-top: 1px; }
+    .blog-section { padding: 120px 48px; background: var(--dark-surface); border-top: 1px solid rgba(201,168,76,0.1); border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .blog-inner { max-width: 1400px; margin: 0 auto; }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .blog-card { border: 1px solid rgba(201,168,76,0.12); border-radius: 4px; background: var(--charcoal); padding: 32px; transition: border-color 0.3s, transform 0.3s; cursor: pointer; }
+    .blog-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+    .blog-cat { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
+    .blog-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; color: var(--text-primary); }
+    .blog-excerpt { font-size: 13px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 20px; }
+    .blog-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+    .blog-read { color: var(--gold); font-size: 11px; text-decoration: none; display: flex; align-items: center; gap: 6px; letter-spacing: 0.12em; text-transform: uppercase; transition: gap 0.2s; }
+    .blog-read:hover { gap: 10px; }
+    .footer-cta { padding: 100px 48px; text-align: center; background: var(--charcoal); position: relative; overflow: hidden; }
+    .footer-cta::before { content: 'PROSHOT'; position: absolute; font-family: 'Syne', sans-serif; font-size: 200px; font-weight: 800; color: rgba(201,168,76,0.03); top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; letter-spacing: 0.05em; }
+    .footer-cta-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 60px); font-weight: 300; margin-bottom: 20px; }
+    .footer-cta-title em { font-style: italic; color: var(--gold); }
+    .footer-cta-sub { font-size: 15px; color: var(--text-secondary); max-width: 500px; margin: 0 auto 44px; line-height: 1.8; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 72px 24px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); padding: 0 24px; }
+      .section { padding: 80px 24px; }
+      .gear-grid { grid-template-columns: 1fr; }
+      .blog-section { padding: 80px 24px; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .footer-cta { padding: 80px 24px; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 42px; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .stat-item { padding: 20px 12px; }
+      .stat-num { font-size: 26px; }
+    }
+    .nav-open .nav-links {
+      display: flex; flex-direction: column;
+      position: fixed; inset: 0; top: 72px;
+      background: rgba(10,10,10,0.97); backdrop-filter: blur(20px);
+      align-items: center; justify-content: center; gap: 48px; z-index: 999;
+    }
+    .nav-open .nav-links a { font-size: 22px; letter-spacing: 0.1em; }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="mainNav">
+    <a href="index.html" class="nav-logo">PRO<span>SHOT</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#gear">Equipment</a></li>
+      <li><a href="#blog">Journal</a></li>
+      <li><a href="booking.html">Book Now</a></li>
+      <li><a href="booking.html" class="nav-cta">Reserve Gear</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">Karnataka's Finest Camera Rentals</div>
+        <h1 class="hero-title">Capture the<br><em>Extraordinary</em><br>with Pro Gear</h1>
+        <p class="hero-subtitle">PROSHOT delivers professional DSLR cameras, mirrorless systems, and cinema-grade lenses to every corner of Karnataka — from Bengaluru to Mysuru, Hubli to Mangaluru.</p>
+        <div class="hero-actions">
+          <a href="booking.html" class="btn-primary">
+            Book Your Gear
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#gear" class="btn-secondary">Explore Cameras</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-camera-frame">
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=85" alt="Professional DSLR camera with telephoto lens" loading="eager"/>
+          <div class="hero-camera-overlay"></div>
+        </div>
+        <div class="hero-badge">
+          <span class="hero-badge-num">500+</span>
+          <span class="hero-badge-text">Gear Items Available</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span class="hero-scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item" style="animation-delay:0.1s"><span class="stat-num" data-target="30">0</span><span class="stat-label">Districts Covered</span></div>
+      <div class="stat-item" style="animation-delay:0.2s"><span class="stat-num" data-target="500">0</span><span class="stat-label">Pro Gear Items</span></div>
+      <div class="stat-item" style="animation-delay:0.3s"><span class="stat-num" data-target="5000">0</span><span class="stat-label">Shoots Empowered</span></div>
+      <div class="stat-item" style="animation-delay:0.4s"><span class="stat-num" data-target="24">0</span><span class="stat-label">Hour Delivery</span></div>
+    </div>
+  </div>
+
+  <div id="gear">
+    <div class="section">
+      <div class="reveal">
+        <div class="section-tag">Our Equipment</div>
+        <h2 class="section-title">Cinema-Grade Cameras<br>& <em>Masterpiece Lenses</em></h2>
+        <p class="section-sub">Every body and glass in our fleet is professionally serviced, sensor-cleaned, and calibrated — so your shots are razor sharp, your rentals hassle-free.</p>
+      </div>
+      <div class="gear-grid">
+        <div class="gear-card reveal" style="transition-delay:0.1s">
+          <img class="gear-card-img" src="https://images.unsplash.com/photo-1564466809058-bf4114d55352?w=700&q=80" alt="Professional DSLR camera body"/>
+          <div class="gear-card-price"><span class="gear-price-num">₹799</span><span class="gear-price-unit">per day</span></div>
+          <div class="gear-card-body">
+            <span class="gear-card-cat">DSLR Cameras</span>
+            <div class="gear-card-name">Canon EOS 5D Mark IV</div>
+            <p class="gear-card-desc">30.4MP full-frame sensor with Dual Pixel AF and 4K video — the industry gold standard for weddings, portraits, and commercial shoots.</p>
+            <div class="gear-card-features"><span class="feature-pill">30.4MP Full-Frame</span><span class="feature-pill">4K Video</span><span class="feature-pill">Dual Pixel AF</span></div>
+          </div>
+        </div>
+        <div class="gear-card reveal" style="transition-delay:0.2s">
+          <img class="gear-card-img" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700&q=80" alt="Sony mirrorless camera"/>
+          <div class="gear-card-price"><span class="gear-price-num">₹1,199</span><span class="gear-price-unit">per day</span></div>
+          <div class="gear-card-body">
+            <span class="gear-card-cat">Mirrorless Systems</span>
+            <div class="gear-card-name">Sony A7R V</div>
+            <p class="gear-card-desc">61MP back-illuminated sensor with AI-powered subject recognition AF — unmatched for landscapes, fashion, and fine-art editorial.</p>
+            <div class="gear-card-features"><span class="feature-pill">61MP BSI Sensor</span><span class="feature-pill">AI AF Tracking</span><span class="feature-pill">8K Ready</span></div>
+          </div>
+        </div>
+        <div class="gear-card reveal" style="transition-delay:0.3s">
+          <img class="gear-card-img" src="https://images.unsplash.com/photo-1617400201796-04b78b99cd27?w=700&q=80" alt="Professional prime lens"/>
+          <div class="gear-card-price"><span class="gear-price-num">₹499</span><span class="gear-price-unit">per day</span></div>
+          <div class="gear-card-body">
+            <span class="gear-card-cat">Prime Lenses</span>
+            <div class="gear-card-name">Canon RF 85mm f/1.2L</div>
+            <p class="gear-card-desc">Creamy bokeh, razor-sharp centre resolution, and near-zero chromatic aberration — the definitive portrait lens for exquisite subject separation.</p>
+            <div class="gear-card-features"><span class="feature-pill">f/1.2 Aperture</span><span class="feature-pill">L-Series Glass</span><span class="feature-pill">Portrait Perfect</span></div>
+          </div>
+        </div>
+        <div class="gear-card reveal" style="transition-delay:0.4s">
+          <img class="gear-card-img" src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=700&q=80" alt="Professional zoom lens"/>
+          <div class="gear-card-price"><span class="gear-price-num">₹599</span><span class="gear-price-unit">per day</span></div>
+          <div class="gear-card-body">
+            <span class="gear-card-cat">Zoom Lenses</span>
+            <div class="gear-card-name">Sony 70-200mm f/2.8 GM II</div>
+            <p class="gear-card-desc">Constant f/2.8 across the zoom range with XD Linear AF motors — engineered for wildlife, sports, and events where the action never stops.</p>
+            <div class="gear-card-features"><span class="feature-pill">f/2.8 Constant</span><span class="feature-pill">XD Linear AF</span><span class="feature-pill">Weather Sealed</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="blog" class="blog-section">
+    <div class="blog-inner">
+      <div class="reveal" style="margin-bottom:60px">
+        <div class="section-tag">Photography Journal</div>
+        <h2 class="section-title">Insights for the<br><em>Discerning Photographer</em></h2>
+        <p class="section-sub">Expert guides, gear reviews, and location scouting notes — curated for Karnataka's photography community.</p>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card reveal" style="transition-delay:0.1s">
+          <span class="blog-cat">Gear Guide</span>
+          <h3 class="blog-title">DSLR vs Mirrorless in 2025: Which Should You Rent for Your Next Shoot?</h3>
+          <p class="blog-excerpt">We break down autofocus, battery life, lens availability, and low-light performance — so you choose the right body every time you book with PROSHOT.</p>
+          <div class="blog-meta"><span>5 min read · Jun 2025</span><a href="#" class="blog-read">Read → </a></div>
+        </div>
+        <div class="blog-card reveal" style="transition-delay:0.2s">
+          <span class="blog-cat">Karnataka Locations</span>
+          <h3 class="blog-title">10 Cinematic Locations in Karnataka You Must Shoot Before Monsoon Ends</h3>
+          <p class="blog-excerpt">From Jog Falls' silver curtain to Coorg's mist-soaked estates — our field team has scouted the best Karnataka vistas with precise gear recommendations.</p>
+          <div class="blog-meta"><span>7 min read · May 2025</span><a href="#" class="blog-read">Read → </a></div>
+        </div>
+        <div class="blog-card reveal" style="transition-delay:0.3s">
+          <span class="blog-cat">Lens Masterclass</span>
+          <h3 class="blog-title">Prime vs Zoom Lenses: The Rental Guide for Wedding Photographers in Bangalore</h3>
+          <p class="blog-excerpt">Wedding seasons demand versatility and speed. Understand which focal lengths dominate receptions, mandap ceremonies, and candid golden-hour portraits.</p>
+          <div class="blog-meta"><span>6 min read · Apr 2025</span><a href="#" class="blog-read">Read → </a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-cta reveal">
+    <h2 class="footer-cta-title">Ready to Shoot<br><em>Like a Pro?</em></h2>
+    <p class="footer-cta-sub">Book your gear online in 10 easy steps. Delivery across Karnataka within 24 hours — or collect from our Bengaluru hub.</p>
+    <div class="hero-actions" style="justify-content:center">
+      <a href="booking.html" class="btn-primary">Start Booking Now <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div style="display:flex;justify-content:flex-end;align-items:flex-end;margin-top:60px;padding:0 20px;">
+      <div style="text-align:right">
+        <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--gold);letter-spacing:0.15em;">PROSHOT</div>
+        <div style="font-size:11px;color:var(--muted);letter-spacing:0.15em;margin-top:4px;">Helpline: <a href="https://nammaweb.com" style="color:var(--gold);text-decoration:none;" target="_blank">namma web .com</a></div>
+        <div style="font-size:10px;color:var(--muted);letter-spacing:0.1em;margin-top:3px;">Toys available all over Karnataka</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px';
+    });
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.12; ringY += (mouseY - ringY) * 0.12;
+      cursorRing.style.left = ringX + 'px'; cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    document.querySelectorAll('a,button,.gear-card,.blog-card').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.style.width='18px'; cursor.style.height='18px'; cursorRing.style.width='56px'; cursorRing.style.height='56px'; });
+      el.addEventListener('mouseleave', () => { cursor.style.width='10px'; cursor.style.height='10px'; cursorRing.style.width='36px'; cursorRing.style.height='36px'; });
+    });
+    document.getElementById('hamburger').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+    const reveals = document.querySelectorAll('.reveal');
+    new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.12 }).observe ? (() => {
+      const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.12 });
+      reveals.forEach(r => obs.observe(r));
+    })() : reveals.forEach(r => r.classList.add('visible'));
+    function animateCount(el, target) {
+      let start = 0;
+      const step = (ts) => {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / 1800, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(e * target).toLocaleString() + '+';
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    const cobs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { const n = e.target.querySelector('.stat-num'); if (n) animateCount(n, +n.dataset.target); cobs.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-item').forEach(s => cobs.observe(s));
+    window.addEventListener('scroll', () => {
+      document.getElementById('mainNav').style.background = window.scrollY > 80 ? 'rgba(10,10,10,0.97)' : 'rgba(10,10,10,0.85)';
+    });
+  </script>
+</body>
+</html>
+
+booking.html — 10-Step Booking Page
+html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book professional cameras and lenses from PROSHOT in 10 easy steps. Available across all 30 districts of Karnataka.">
+  <title>Book Your Gear | PROSHOT – Professional Camera Rentals Karnataka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold:#C9A84C; --gold-light:#E8C96A; --jet:#0A0A0A; --charcoal:#141414;
+      --dark-surface:#1A1A1A; --muted:#888; --text-primary:#F5F0E8;
+      --text-secondary:#BFBAB0; --success:#2ECC71;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--jet);color:var(--text-primary);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;z-index:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;opacity:0.4;}
+    .cursor{position:fixed;top:0;left:0;z-index:9999;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);}
+    .cursor-ring{position:fixed;top:0;left:0;z-index:9998;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);opacity:0.6;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:72px;background:rgba(10,10,10,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,0.15);}
+    .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;letter-spacing:0.12em;color:var(--gold);text-decoration:none;}
+    .nav-logo span{color:var(--text-primary);}
+    .nav-back{display:flex;align-items:center;gap:8px;color:var(--text-secondary);text-decoration:none;font-size:13px;letter-spacing:0.1em;transition:color 0.3s;}
+    .nav-back:hover{color:var(--gold);}
+    .booking-wrapper{min-height:100vh;padding-top:72px;display:grid;grid-template-columns:380px 1fr;position:relative;z-index:1;}
+    .booking-sidebar{background:var(--dark-surface);border-right:1px solid rgba(201,168,76,0.12);padding:60px 40px;position:sticky;top:72px;height:calc(100vh - 72px);overflow-y:auto;}
+    .sidebar-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;line-height:1.1;margin-bottom:8px;}
+    .sidebar-title em{font-style:italic;color:var(--gold);}
+    .sidebar-sub{font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:48px;}
+    .steps-list{list-style:none;position:relative;}
+    .steps-list::before{content:'';position:absolute;left:18px;top:24px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,0.1));}
+    .step-item{display:flex;align-items:flex-start;gap:20px;padding:14px 0;cursor:pointer;transition:opacity 0.3s;}
+    .step-item.inactive{opacity:0.4;}
+    .step-num{width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--muted);background:var(--charcoal);flex-shrink:0;transition:all 0.4s;position:relative;z-index:1;}
+    .step-item.active .step-num{background:var(--gold);border-color:var(--gold);color:var(--jet);box-shadow:0 0 20px rgba(201,168,76,0.3);}
+    .step-item.done .step-num{background:rgba(46,204,113,0.15);border-color:var(--success);color:var(--success);}
+    .step-info{flex:1;padding-top:6px;}
+    .step-label{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text-secondary);transition:color 0.3s;}
+    .step-item.active .step-label{color:var(--gold);}
+    .step-item.done .step-label{color:var(--success);}
+    .step-hint{font-size:11px;color:var(--muted);margin-top:2px;}
+    .booking-main{padding:60px 80px;position:relative;z-index:1;}
+    .progress-bar-track{height:2px;background:rgba(201,168,76,0.12);border-radius:2px;margin-bottom:60px;overflow:hidden;}
+    .progress-bar-fill{height:100%;background:var(--gold);border-radius:2px;transition:width 0.6s cubic-bezier(0.4,0,0.2,1);}
+    .step-panel{display:none;animation:stepIn 0.5s ease forwards;}
+    .step-panel.active{display:block;}
+    @keyframes stepIn{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
+    .panel-num{font-family:'Syne',sans-serif;font-size:80px;font-weight:800;color:rgba(201,168,76,0.08);line-height:1;margin-bottom:-20px;user-select:none;}
+    .panel-title{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;line-height:1.1;margin-bottom:10px;}
+    .panel-title em{font-style:italic;color:var(--gold);}
+    .panel-sub{font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:40px;max-width:500px;}
+    .form-group{margin-bottom:28px;}
+    .form-label{display:block;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:10px;}
+    .form-input,.form-select,.form-textarea{width:100%;background:var(--dark-surface);border:1px solid rgba(201,168,76,0.2);border-radius:3px;color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:15px;padding:14px 18px;outline:none;transition:border-color 0.3s,box-shadow 0.3s;-webkit-appearance:none;}
+    .form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer;}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,0.1);}
+    .form-textarea{min-height:120px;resize:vertical;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .gear-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:8px;}
+    .gear-pick-card{border:1px solid rgba(201,168,76,0.15);border-radius:4px;padding:20px 16px;cursor:pointer;background:var(--dark-surface);transition:all 0.3s;text-align:center;position:relative;}
+    .gear-pick-card:hover{border-color:rgba(201,168,76,0.4);}
+    .gear-pick-card.selected{border-color:var(--gold);background:rgba(201,168,76,0.07);}
+    .gear-pick-card.selected::after{content:'✓';position:absolute;top:8px;right:10px;color:var(--gold);font-size:14px;font-weight:700;}
+    .gear-pick-icon{font-size:28px;margin-bottom:8px;}
+    .gear-pick-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:4px;}
+    .gear-pick-price{font-size:12px;color:var(--gold);}
+    .district-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+    .district-btn{padding:10px 8px;border:1px solid rgba(201,168,76,0.15);border-radius:3px;background:var(--dark-surface);color:var(--text-secondary);font-size:12px;cursor:pointer;text-align:center;transition:all 0.3s;font-family:'DM Sans',sans-serif;}
+    .district-btn:hover{border-color:rgba(201,168,76,0.4);color:var(--text-primary);}
+    .district-btn.selected{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.07);}
+    input[type="date"],input[type="tel"],input[type="email"]{color-scheme:dark;}
+    .duration-pills{display:flex;flex-wrap:wrap;gap:10px;}
+    .duration-pill{padding:10px 20px;border:1px solid rgba(201,168,76,0.2);border-radius:2px;background:var(--dark-surface);color:var(--text-secondary);font-size:13px;cursor:pointer;transition:all 0.3s;font-family:'DM Sans',sans-serif;}
+    .duration-pill:hover{border-color:rgba(201,168,76,0.5);color:var(--text-primary);}
+    .duration-pill.selected{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.07);}
+    .delivery-options{display:flex;flex-direction:column;gap:14px;}
+    .delivery-opt{display:flex;align-items:flex-start;gap:16px;border:1px solid rgba(201,168,76,0.15);border-radius:4px;padding:18px 20px;cursor:pointer;background:var(--dark-surface);transition:all 0.3s;}
+    .delivery-opt:hover{border-color:rgba(201,168,76,0.4);}
+    .delivery-opt.selected{border-color:var(--gold);background:rgba(201,168,76,0.06);}
+    .delivery-radio{width:20px;height:20px;border:1px solid rgba(201,168,76,0.4);border-radius:50%;margin-top:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s;}
+    .delivery-opt.selected .delivery-radio{border-color:var(--gold);background:var(--gold);}
+    .delivery-opt.selected .delivery-radio::after{content:'';width:8px;height:8px;background:var(--jet);border-radius:50%);}
+    .delivery-info-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:3px;}
+    .delivery-info-desc{font-size:12px;color:var(--text-secondary);line-height:1.5;}
+    .delivery-badge{margin-left:auto;font-size:11px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);color:var(--gold);padding:4px 10px;border-radius:2px;white-space:nowrap;align-self:flex-start;}
+    .insurance-cards{display:flex;gap:16px;}
+    .insurance-card{flex:1;border:1px solid rgba(201,168,76,0.15);border-radius:4px;padding:24px 20px;cursor:pointer;background:var(--dark-surface);transition:all 0.3s;text-align:center;}
+    .insurance-card:hover{border-color:rgba(201,168,76,0.4);}
+    .insurance-card.selected{border-color:var(--gold);background:rgba(201,168,76,0.06);}
+    .insurance-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:6px;}
+    .insurance-price{font-size:22px;color:var(--gold);font-weight:600;margin-bottom:10px;}
+    .insurance-price span{font-size:12px;color:var(--text-secondary);font-weight:400;}
+    .insurance-feat{font-size:12px;color:var(--text-secondary);line-height:1.8;}
+    .summary-box{background:var(--dark-surface);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:28px;}
+    .summary-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:14px;}
+    .summary-row:last-child{border-bottom:none;}
+    .summary-row-label{color:var(--text-secondary);}
+    .summary-total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid rgba(201,168,76,0.3);}
+    .summary-total-label{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+    .summary-total-value{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--gold);}
+    .payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+    .payment-btn{padding:16px 12px;border:1px solid rgba(201,168,76,0.2);border-radius:3px;background:var(--dark-surface);color:var(--text-secondary);font-size:13px;cursor:pointer;text-align:center;transition:all 0.3s;font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-items:center;gap:6px;}
+    .payment-btn:hover{border-color:rgba(201,168,76,0.4);color:var(--text-primary);}
+    .payment-btn.selected{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.07);}
+    .payment-icon{font-size:22px;}
+    .confirm-box{text-align:center;padding:48px 32px;border:1px solid rgba(46,204,113,0.3);border-radius:6px;background:rgba(46,204,113,0.04);}
+    .confirm-icon{width:80px;height:80px;background:rgba(46,204,113,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:36px;}
+    .confirm-title{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;margin-bottom:10px;}
+    .confirm-sub{font-size:14px;color:var(--text-secondary);line-height:1.8;max-width:400px;margin:0 auto 32px;}
+    .confirm-ref{display:inline-block;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:var(--gold);font-family:'Syne',sans-serif;font-size:20px;font-weight:700;letter-spacing:0.2em;padding:12px 32px;border-radius:3px;margin-bottom:32px;}
+    .form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:32px;border-top:1px solid rgba(201,168,76,0.1);}
+    .btn-prev{display:flex;align-items:center;gap:10px;background:transparent;border:1px solid rgba(201,168,76,0.25);color:var(--text-secondary);padding:14px 28px;border-radius:2px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;}
+    .btn-prev:hover{border-color:var(--gold);color:var(--gold);}
+    .btn-prev:disabled{opacity:0.3;cursor:not-allowed;}
+    .btn-next{display:flex;align-items:center;gap:12px;background:var(--gold);color:var(--jet);padding:14px 36px;border-radius:2px;border:none;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;}
+    .btn-next:hover{background:var(--gold-light);transform:translateY(-2px);}
+    .step-counter{font-size:11px;color:var(--muted);letter-spacing:0.15em;}
+    .booking-footer{background:var(--charcoal);border-top:1px solid rgba(201,168,76,0.12);padding:40px 80px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+    .footer-links{display:flex;gap:32px;flex-wrap:wrap;}
+    .footer-links a{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s;}
+    .footer-links a:hover{color:var(--gold);}
+    .footer-logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gold);letter-spacing:0.12em;}
+    .footer-logo span{color:var(--text-primary);}
+    .footer-helpline{font-size:11px;color:var(--muted);letter-spacing:0.12em;margin-top:4px;}
+    .footer-helpline a{color:var(--gold);text-decoration:none;}
+    .footer-karnataka{font-size:10px;color:var(--muted);letter-spacing:0.1em;margin-top:3px;}
+    .btn-primary{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--jet);padding:16px 36px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;border-radius:2px;transition:background 0.3s,transform 0.2s;}
+    .btn-secondary{display:inline-flex;align-items:center;gap:12px;background:transparent;color:var(--text-primary);padding:16px 36px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(201,168,76,0.4);cursor:pointer;border-radius:2px;transition:all 0.3s;}
+    @media(max-width:900px){
+      nav{padding:0 24px;}
+      .booking-wrapper{grid-template-columns:1fr;}
+      .booking-sidebar{position:static;height:auto;padding:40px 24px;}
+      .steps-list::before{display:none;}
+      .steps-list{display:flex;overflow-x:auto;gap:8px;padding-bottom:8px;}
+      .step-item{flex-direction:column;align-items:center;padding:8px;min-width:80px;}
+      .step-info{display:none;}
+      .booking-main{padding:40px 24px;}
+      .gear-picker{grid-template-columns:repeat(2,1fr);}
+      .district-grid{grid-template-columns:repeat(3,1fr);}
+      .payment-methods{grid-template-columns:repeat(2,1fr);}
+      .insurance-cards{flex-direction:column;}
+      .form-grid{grid-template-columns:1fr;}
+      .booking-footer{padding:32px 24px;flex-direction:column;text-align:center;}
+    }
+    @media(max-width:480px){
+      .gear-picker{grid-template-columns:1fr;}
+      .district-grid{grid-template-columns:repeat(2,1fr);}
+      .panel-num{font-size:56px;}
+      .panel-title{font-size:32px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <nav>
+    <a href="index.html" class="nav-logo">PRO<span>SHOT</span></a>
+    <a href="index.html" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to Equipment
+    </a>
+  </nav>
+
+  <div class="booking-wrapper">
+    <aside class="booking-sidebar">
+      <h2 class="sidebar-title">Your <em>Booking</em><br>Journey</h2>
+      <p class="sidebar-sub">10 simple steps to world-class camera gear delivered across Karnataka.</p>
+      <ul class="steps-list" id="stepsList">
+        <li class="step-item active" data-step="1"><div class="step-num">01</div><div class="step-info"><div class="step-label">Choose Equipment</div><div class="step-hint">Camera body or lens</div></div></li>
+        <li class="step-item inactive" data-step="2"><div class="step-num">02</div><div class="step-info"><div class="step-label">Select Model</div><div class="step-hint">Brand & specification</div></div></li>
+        <li class="step-item inactive" data-step="3"><div class="step-num">03</div><div class="step-info"><div class="step-label">Pick Duration</div><div class="step-hint">Days or weeks</div></div></li>
+        <li class="step-item inactive" data-step="4"><div class="step-num">04</div><div class="step-info"><div class="step-label">Set Dates</div><div class="step-hint">Start & return dates</div></div></li>
+        <li class="step-item inactive" data-step="5"><div class="step-num">05</div><div class="step-info"><div class="step-label">Delivery Location</div><div class="step-hint">District in Karnataka</div></div></li>
+        <li class="step-item inactive" data-step="6"><div class="step-num">06</div><div class="step-info"><div class="step-label">Delivery Method</div><div class="step-hint">Courier or pickup</div></div></li>
+        <li class="step-item inactive" data-step="7"><div class="step-num">07</div><div class="step-info"><div class="step-label">Add-ons & Insurance</div><div class="step-hint">Protection plan</div></div></li>
+        <li class="step-item inactive" data-step="8"><div class="step-num">08</div><div class="step-info"><div class="step-label">Your Details</div><div class="step-hint">Name, email & phone</div></div></li>
+        <li class="step-item inactive" data-step="9"><div class="step-num">09</div><div class="step-info"><div class="step-label">Review Order</div><div class="step-hint">Confirm everything</div></div></li>
+        <li class="step-item inactive" data-step="10"><div class="step-num">10</div><div class="step-info"><div class="step-label">Payment</div><div class="step-hint">Secure checkout</div></div></li>
+      </ul>
+    </aside>
+
+    <main class="booking-main">
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="progressBar" style="width:10%"></div></div>
+
+      <!-- STEP 1 -->
+      <div class="step-panel active" id="panel-1">
+        <div class="panel-num">01</div>
+        <h2 class="panel-title">Choose Your <em>Equipment</em></h2>
+        <p class="panel-sub">Select the type of gear you'd like to rent. Our fleet spans full-frame DSLRs to cinema mirrorless systems.</p>
+        <div class="gear-picker">
+          <div class="gear-pick-card selected" data-group="equipment" data-value="DSLR Camera" onclick="selectCard(this)"><div class="gear-pick-icon">📷</div><div class="gear-pick-name">DSLR Camera</div><div class="gear-pick-price">From ₹799/day</div></div>
+          <div class="gear-pick-card" data-group="equipment" data-value="Mirrorless Camera" onclick="selectCard(this)"><div class="gear-pick-icon">🎥</div><div class="gear-pick-name">Mirrorless</div><div class="gear-pick-price">From ₹999/day</div></div>
+          <div class="gear-pick-card" data-group="equipment" data-value="Prime Lens" onclick="selectCard(this)"><div class="gear-pick-icon">🔭</div><div class="gear-pick-name">Prime Lens</div><div class="gear-pick-price">From ₹499/day</div></div>
+          <div class="gear-pick-card" data-group="equipment" data-value="Zoom Lens" onclick="selectCard(this)"><div class="gear-pick-icon">🔬</div><div class="gear-pick-name">Zoom Lens</div><div class="gear-pick-price">From ₹599/day</div></div>
+          <div class="gear-pick-card" data-group="equipment" data-value="Tripod & Accessories" onclick="selectCard(this)"><div class="gear-pick-icon">🎬</div><div class="gear-pick-name">Accessories</div><div class="gear-pick-price">From ₹199/day</div></div>
+          <div class="gear-pick-card" data-group="equipment" data-value="Full Kit Bundle" onclick="selectCard(this)"><div class="gear-pick-icon">📦</div><div class="gear-pick-name">Full Kit Bundle</div><div class="gear-pick-price">From ₹1,599/day</div></div>
+        </div>
+        <div class="form-nav"><button class="btn-prev" disabled>← Previous</button><span class="step-counter">Step 1 of 10</span><button class="btn-next" onclick="nextStep()">Continue →</button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-panel" id="panel-2">
+        <div class="panel-num">02</div>
+        <h2 class="panel-title">Select Your <em>Model</em></h2>
+        <p class="panel-sub">Choose the exact camera body or lens model. All items are sensor-cleaned, calibrated, and ready to shoot.</p>
+        <div class="form-group"><label class="form-label">Brand</label><select class="form-select"><option value="">Select brand...</option><option>Canon</option><option>Sony</option><option>Nikon</option><option>Fujifilm</option><option>Leica</option></select></div>
+        <div class="form-group"><label class="form-label">Model</label><select class="form-select"><option value="">Select model...</option><option>EOS 5D Mark IV (₹799/day)</option><option>EOS R5 (₹1,299/day)</option><option>Sony A7R V (₹1,199/day)</option><option>Sony A7 IV (₹899/day)</option><option>Nikon Z9 (₹1,399/day)</option><option>RF 85mm f/1.2L (₹499/day)</option><option>Sony 70-200mm f/2.8 GM II (₹599/day)</option></select></div>
+        <div class="form-group"><label class="form-label">Quantity</label><select class="form-select"><option>1 unit</option><option>2 units</option><option>3 units</option><option>4+ units (contact us)</option></select></div>
+        <div class="form-nav"><button class="btn-prev" onclick="prevStep()">← Previous</button><span class="step-counter">Step 2 of 10</span><button class="btn-next" onclick="nextStep()">Continue →</button></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-panel" id="panel-3">
+        <div class="panel-num">03</div>
+        <h2 class="panel-title">Pick Your <em>Duration</em></h2>
+        <p class="panel-sub">Flexible rental periods — whether it's a one-day wedding shoot or a month-long expedition.</p>
+        <div class="form-group"><label class="form-label">Rental Period</label><div class="duration-pills"><div class="duration-pill selected" onclick="selectPill(this,'duration')">1 Day</div><div class="duration-pill" onclick="selectPill(this,'duration')">2 Days</div><div class="duration-pill" onclick="selectPill(this,'duration')">3 Days</div><div class="duration-pill" onclick="selectPill(this,'duration')">5 Days</div><div class="duration-pill" onclick="selectPill(this,'duration')">1 Week</div><div class="duration-pill" onclick="selectPill(this,'duration')">2 Weeks</div><div class="duration-pill" onclick="selectPill(this,'duration')">1 Month</div><div class="duration-pill" onclick="selectPill(this,'duration')">Custom</div></div></div>
+        <div class="form-group"><label class="form-label">Shoot Type (optional)</label><select class="form-select"><option value="">Select type...</option><option>Wedding / Events</option><option>Portrait / Studio</option><option>Wildlife / Nature</option><option>Travel / Landscape</option><option>Commercial / Product</option><option>Film / Video</option><option>Other</option></select></div>
+        <div class="form-nav"><button class="btn-prev" onclick="prevStep()">← Previous</button><span class="step-counter">Step 3 of 10</span><button class="btn-next" onclick="nextStep()">Continue →</button></div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-panel" id="panel-4">
+        <div class="panel-num">04</div>
+        <h2 class="panel-title">Set Your <em>Dates</em></h2>
+        <p class="panel-sub">Choose your rental start date and return date. We confirm availability within 2 hours of booking.</p>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Start Date</label><input type="date" class="form-input" id="startDate"></div>
+          <div class="form-group"><label class="form-label">Return Date</label><input type="date" class="form-input" id="endDate"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Preferred Delivery Time</label><select class="form-select"><option>Morning (8 AM – 12 PM)</option><option>Afternoon (12 PM – 4 PM)</option><option>Evening (4 PM – 8 PM)</option></select></div>
+        <div class="form-nav"><button class="btn-prev" onclick="prevStep()">← Previous</button><span class="step-counter">Step 4 of 10</span><button class="btn-next" onclick="nextStep()">Continue →</button></div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-panel" id="panel-5">
+        <div class="panel-num">05</div>
+        <h2 class="panel-title">Delivery <em>Location</em></h2>
+        <p class="panel-sub">PROSHOT delivers to all 30 districts of Karnataka. Select your district below.</p>
+        <div class="form-group"><label class="form-label">Select District</label><div class="district-grid" id="districtGrid"></div></div>
+        <div class="form-group" style="margin-top:20px"><label class="form-label">Full Delivery Address</label><textarea class="form-textarea" placeholder="Enter complete address including street, landmark, PIN code..."></textarea></div>
+        <div class="form-nav"><button class="btn-prev" onclick="prevStep()">← Previous</button><span class="step-counter">Step 5 of 10</span><button class="btn-next" onclick="nextStep()">Continue →</button></div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step-panel" id="panel-6">
+        <div class="panel-num">06</div>
+        <h2 class="panel-title">Delivery <em>Method</em></h2>
+        <p class="panel-sub">Choose how you'd like to receive and return your gear.</p>
+        <div class="delivery-options">
+          <div class="delivery-opt selected" onclick="selectDelivery(this)"><div class="delivery-radio"></div><div class="delivery-info"><div class="delivery-info-title">Express Doorstep Delivery</div><div class="delivery-info-desc">Gear delivered to your address within Karnataka. Insured, padded, hard-case transit.</div></div><div class="delivery-badge">₹199</div></div>
+          <div class="delivery-opt" onclick="selectDelivery(this)"><div class="delivery-radio"></div><div class="delivery-info"><div class="delivery-info-title">Collect from Bengaluru Hub</div><div class="delivery-info-desc">Free collection from our Indiranagar studio. Open Mon–Sat, 9 AM – 7 PM.</div></div><div class="delivery-badge">Free</div></div>
+          <div class="delivery-opt" onclick="selectDelivery(this)"><div class="delivery-radio"></div><div class="delivery-info"><div class="delivery-info-title">Overnight Courier (Out-of-City)</div><div class="delivery-info-desc">Next-day delivery to all major Karnataka cities — Mysuru, Mangaluru, Hubli, Dharwad.</div></div><div class="delivery-badge">₹349</div></div>
+        </div>
+        <div class="form-nav"><button class="btn-prev" onclick="prevStep()">← Previous</button><span class="step-counter">Step 6 of 10</span><button class="btn-next" onclick="nextStep()">Continue →</button></div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="step-panel" id="panel-7">
+        <div class="panel-num">07</div>
+        <h2 class="panel-title">Protection &<br><em>Add-ons</em></h2>
+        <p class="panel-sub">Protect your rental against accidental damage. Recommended for all outdoor and event shoots.</p>
+        <div class="insurance-cards" style="margin-bottom:28px">
+          <div class="insurance-card" onclick="selectInsurance(this,0)"><div class="insurance-name">No Cover</div><div class="insurance-price">₹0 <span>/day</span></div><div class="insurance-feat">Renter liable for all damages<br>&nbsp;<br>&nbsp;</div></div>
+          <div class="insurance-card selected" onclick="selectInsurance(this,199)"><div class="insurance-name">Basic Shield</div><div class="insurance-price">₹199 <span>/day</span></div><div class="insurance-feat">Accidental damage cover<br>Up to ₹50,000 value<br>No theft cover</div></div>
+          <div class="insurance-card" onclick="selectInsurance(this,349)"><div class="insurance-name">Pro Protect</div><div class="insurance-price">₹349 <span>/day</span></div><div class="insurance-feat">Full damage + theft cover<br>Up to ₹2,00,000 value<br>Priority replacement</div></div>
+        </div>
+        <div class="form-group"><label class="form-label">Add-on Accessories (optional)</label><div class="duration-pills"><div class="duration-pill" onclick="togglePill(this)">Extra Battery Pack (+₹99)</div><div class="duration-pill" onclick="togglePill(this)">64GB SD Card (+₹79)</div><div class="duration-pill" onclick="togglePill(this)">Shoulder Bag (+₹129)</div><div class="duration-pill" onclick="togglePill(this)">Tripod (+₹199)</div><div class="duration-pill" onclick="togglePill(this)">Remote Shutter (+₹49)</div><div class="duration-pill" onclick="togglePill(this)">ND Filter Set (+₹149)</div></div></div>
+        <div class="form-nav"><button class="btn-prev" onclick="prevStep()">← Previous</button><span class="step-counter">Step 7 of 10</span><button class="btn-next" onclick="nextStep()">Continue →</button></div>
+      </div>
+
+      <!-- STEP 8 -->
+      <div class="step-panel" id="panel-8">
+        <div class="panel-num">08</div>
+        <h2 class="panel-title">Your <em>Details</em></h2>
+        <p class="panel-sub">We'll use these to confirm your booking and coordinate delivery. Your data is never shared.</p>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" placeholder="Arjun"></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" placeholder="Sharma"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="arjun@example.com"></div>
+        <div class="form-group"><label class="form-label">Mobile Number</label><input type="tel" class="form-input" placeholder="+91 98765 43210"></div>
+        <div class="form-group"><label class="form-label">Government ID Type</label><select class="form-select"><option>Aadhaar Card</option><option>Driving Licence</option><option>Passport</option><option>Voter ID</option></select></div>
+        <div class="form-group"><label class="form-label">Special Instructions (optional)</label><textarea class="form-textarea" placeholder="Any special requirements, shoot details, or delivery notes..."></textarea></div>
+        <div class="form-nav"><button class="btn-prev" onclick="prevStep()">← Previous</button><span class="step-counter">Step 8 of 10</span><button class="btn-next" onclick="nextStep()">Continue →</button></div>
+      </div>
+
+      <!-- STEP 9 -->
+      <div class="step-panel" id="panel-9">
+        <div class="panel-num">09</div>
+        <h2 class="panel-title">Review Your <em>Order</em></h2>
+        <p class="panel-sub">Everything looks good? Confirm your booking details before payment.</p>
+        <div class="summary-box">
+          <div class="summary-row"><span class="summary-row-label">Equipment</span><span class="summary-row-value">Canon EOS 5D Mark IV (DSLR)</span></div>
+          <div class="summary-row"><span class="summary-row-label">Duration</span><span class="summary-row-value">3 Days</span></div>
+          <div class="summary-row"><span class="summary-row-label">Rental Cost</span><span class="summary-row-value">₹2,397</span></div>
+          <div class="summary-row"><span class="summary-row-label">Delivery</span><span class="summary-row-value">Express Doorstep — ₹199</span></div>
+          <div class="summary-row"><span class="summary-row-label">Insurance</span><span class="summary-row-value">Basic Shield — ₹597</span></div>
+          <div class="summary-row"><span class="summary-row-label">District</span><span class="summary-row-value">Bengaluru Urban</span></div>
+          <div class="summary-total"><span class="summary-total-label">Total Payable</span><span class="summary-total-value">₹3,193</span></div>
+        </div>
+        <div style="margin-top:20px;padding:16px 20px;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:3px;font-size:13px;color:var(--text-secondary);line-height:1.7;">By proceeding you agree to our <a href="#" style="color:var(--gold)">Rental Terms</a> and <a href="#" style="color:var(--gold)">Damage Policy</a>.</div>
+        <div class="form-nav"><button class="btn-prev" onclick="prevStep()">← Previous</button><span class="step-counter">Step 9 of 10</span><button class="btn-next" onclick="nextStep()">Confirm & Pay →</button></div>
+      </div>
+
+      <!-- STEP 10 -->
+      <div class="step-panel" id="panel-10">
+        <div class="panel-num">10</div>
+        <h2 class="panel-title">Secure <em>Payment</em></h2>
+        <p class="panel-sub">All payments processed securely. Pay via UPI, card, or net banking.</p>
+        <div class="form-group"><label class="form-label">Payment Method</label>
+          <div class="payment-methods">
+            <div class="payment-btn selected" onclick="selectPayment(this)"><span class="payment-icon">📱</span>UPI / GPay</div>
+            <div class="payment-btn" onclick="selectPayment(this)"><span class="payment-icon">💳</span>Debit / Credit Card</div>
+            <div class="payment-btn" onclick="selectPayment(this)"><span class="payment-icon">🏦</span>Net Banking</div>
+            <div class="payment-btn" onclick="selectPayment(this)"><span class="payment-icon">💰</span>Cash on Delivery</div>
+            <div class="payment-btn" onclick="selectPayment(this)"><span class="payment-icon">🔵</span>PhonePe</div>
+            <div class="payment-btn" onclick="selectPayment(this)"><span class="payment-icon">⚡</span>Paytm</div>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">UPI ID</label><input type="text" class="form-input" id="upiId" placeholder="yourname@upi"></div>
+        <div style="background:var(--dark-surface);border:1px solid rgba(201,168,76,0.2);border-radius:3px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;"><span style="font-size:14px;color:var(--text-secondary)">Final Amount</span><span style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--gold)">₹3,193</span></div>
+        <div class="form-nav"><button class="btn-prev" onclick="prevStep()">← Previous</button><span class="step-counter">Step 10 of 10</span><button class="btn-next" onclick="completeBooking()" style="background:var(--success);padding:14px 40px;">Pay & Confirm ✓</button></div>
+      </div>
+
+      <!-- CONFIRMATION -->
+      <div class="step-panel" id="panel-confirm">
+        <div class="confirm-box">
+          <div class="confirm-icon">✓</div>
+          <h2 class="confirm-title">Booking <em>Confirmed!</em></h2>
+          <p class="confirm-sub">Your PROSHOT gear is reserved. Our team will reach out within 2 hours to confirm delivery details.</p>
+          <div class="confirm-ref" id="bookingRef">PS-KA-2025-7834</div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:24px;">A confirmation has been sent to your email and mobile.</p>
+          <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+            <a href="index.html" class="btn-secondary">← Back to Home</a>
+            <button class="btn-primary" onclick="window.print()">Download Receipt</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="booking-footer">
+    <div class="footer-links"><a href="#">Terms & Conditions</a><a href="#">Privacy Policy</a><a href="#">Damage Policy</a><a href="#">FAQ</a><a href="#">Contact Us</a></div>
+    <div style="text-align:right">
+      <div class="footer-logo">PRO<span>SHOT</span></div>
+      <div class="footer-helpline">Helpline: <a href="https://nammaweb.com" target="_blank">namma web .com</a></div>
+      <div class="footer-karnataka">Toys available all over Karnataka</div>
+    </div>
+  </footer>
+
+  <script>
+    const cursor=document.getElementById('cursor'),cursorRing=document.getElementById('cursorRing');
+    let mouseX=0,mouseY=0,ringX=0,ringY=0;
+    document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;cursor.style.left=mouseX+'px';cursor.style.top=mouseY+'px';});
+    (function animateRing(){ringX+=(mouseX-ringX)*0.12;ringY+=(mouseY-ringY)*0.12;cursorRing.style.left=ringX+'px';cursorRing.style.top=ringY+'px';requestAnimationFrame(animateRing);})();
+
+    const districts=['Bagalkot','Ballari','Belagavi','Bengaluru Rural','Bengaluru Urban','Bidar','Chamarajanagar','Chikkaballapur','Chikkamagaluru','Chitradurga','Dakshina Kannada','Davangere','Dharwad','Gadag','Hassan','Haveri','Kalaburagi','Kodagu','Kolar','Koppal','Mandya','Mysuru','Raichur','Ramanagara','Shivamogga','Tumakuru','Udupi','Uttara Kannada','Vijayapura','Yadgir'];
+    const grid=document.getElementById('districtGrid');
+    districts.forEach(d=>{const btn=document.createElement('div');btn.className='district-btn'+(d==='Bengaluru Urban'?' selected':'');btn.textContent=d;btn.onclick=function(){document.querySelectorAll('.district-btn').forEach(b=>b.classList.remove('selected'));this.classList.add('selected');};grid.appendChild(btn);});
+
+    let currentStep=1;
+    function updateUI(){
+      document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+      const panel=document.getElementById('panel-'+currentStep);
+      if(panel)panel.classList.add('active');
+      document.getElementById('progressBar').style.width=((currentStep/10)*100)+'%';
+      document.querySelectorAll('.step-item').forEach(item=>{
+        const n=+item.dataset.step;
+        item.classList.remove('active','done','inactive');
+        if(n<currentStep){item.classList.add('done');item.querySelector('.step-num').textContent='✓';}
+        else if(n===currentStep){item.classList.add('active');item.querySelector('.step-num').textContent=String(n).padStart(2,'0');}
+        else{item.classList.add('inactive');item.querySelector('.step-num').textContent=String(n).padStart(2,'0');}
+      });
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function nextStep(){if(currentStep<10){currentStep++;updateUI();}}
+    function prevStep(){if(currentStep>1){currentStep--;updateUI();}}
+    function completeBooking(){
+      document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+      document.getElementById('panel-confirm').classList.add('active');
+      document.getElementById('progressBar').style.width='100%';
+      document.querySelectorAll('.step-item').forEach(item=>{item.classList.remove('active','inactive');item.classList.add('done');item.querySelector('.step-num').textContent='✓';});
+      document.getElementById('bookingRef').textContent='PS-KA-2025-'+Math.floor(1000+Math.random()*9000);
+    }
+    function selectCard(el){const g=el.dataset.group;document.querySelectorAll(`[data-group="${g}"]`).forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
+    function selectPill(el){el.parentElement.querySelectorAll('.duration-pill').forEach(p=>p.classList.remove('selected'));el.classList.add('selected');}
+    function togglePill(el){el.classList.toggle('selected');}
+    function selectDelivery(el){document.querySelectorAll('.delivery-opt').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');}
+    function selectInsurance(el){document.querySelectorAll('.insurance-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
+    function selectPayment(el){document.querySelectorAll('.payment-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');}
+    const today=new Date().toISOString().split('T')[0];
+    document.getElementById('startDate').min=today;
+    document.getElementById('startDate').value=today;
+    document.getElementById('endDate').min=today;
+  </script>
+</body>
+</html>
